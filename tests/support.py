@@ -42,6 +42,9 @@ class Client:
     def post(self, action, **payload):
         return self._request('POST', '/' + action, payload)
 
+    def raw_post(self, action, body):
+        return self._request('POST', '/' + action, body)
+
     def deliver(self, receipt):
         evidence = self.get('delivery', delivery_id=receipt['delivery_id'])
         return self.post('receive', evidence=evidence)
